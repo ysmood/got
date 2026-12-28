@@ -4,6 +4,7 @@ import (
 	"math/rand"
 	"net/http"
 	"net/url"
+	"strconv"
 	"testing"
 
 	"github.com/ysmood/got/lib/example"
@@ -76,6 +77,7 @@ func TestFallback(t *testing.T) {
 	// you can use the Fallback method to fallback all non-stubbed methods to the struct you have passed to it.
 	m.Fallback(rand.NewSource(1))
 
-	// Here the Rand method will always return the same value.
-	g.Eq(example.Rand(m), "5577006791947779410")
+	// Rand uses Int, whose range depends on the platform's int size.
+	want := rand.New(rand.NewSource(1)).Int()
+	g.Eq(example.Rand(m), strconv.Itoa(want))
 }
